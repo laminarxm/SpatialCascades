@@ -1,0 +1,185 @@
+{
+  "patcher": {
+    "fileversion": 1,
+    "appversion": {
+      "major": 9,
+      "minor": 0,
+      "revision": 9,
+      "architecture": "x64",
+      "modernui": 1
+    },
+    "classnamespace": "dsp.gen",
+    "rect": [
+      100.0,
+      100.0,
+      680.0,
+      520.0
+    ],
+    "boxes": [
+      {
+        "box": {
+          "id": "in_1",
+          "maxclass": "newobj",
+          "numinlets": 0,
+          "numoutlets": 1,
+          "outlettype": [
+            ""
+          ],
+          "patching_rect": [
+            20.0,
+            20.0,
+            40.0,
+            22.0
+          ],
+          "text": "in 1"
+        }
+      },
+      {
+        "box": {
+          "id": "codebox_live",
+          "maxclass": "codebox",
+          "code": "// sc_live_capture.gendsp - Ring Buffer Pre-Roll + Onset Detector + 4-Slot Capture Pool\n\nBuffer sc_ring;\nBuffer sc_live_0;\nBuffer sc_live_1;\nBuffer sc_live_2;\nBuffer sc_live_3;\n\nParam live_enable(0.0, min=0.0, max=1.0);\nParam thresh_db(-26.0, min=-60.0, max=-3.0);\nParam capture_ms(650.0, min=150.0, max=1800.0);\nParam holdoff_ms(90.0, min=30.0, max=500.0);\nParam preroll_ms(12.0, min=2.0, max=40.0);\n\nHistory wRing(0);\nHistory fastEnv(0.0);\nHistory slowEnv(0.0);\nHistory holdCount(0);\nHistory pulseCount(0);\nHistory capturing(0);\nHistory capPos(0);\nHistory capLen(31200);\nHistory activeSlot(0);\nHistory heldVel(0.5);\nHistory heldSlot(0);\n\nsig = in1;\nabsSig = abs(sig);\n\n// 1. Continuous circular ring buffer write\nringDim = max(1024, dim(sc_ring));\npoke(sc_ring, sig, wRing);\n\n// 2. Fast (2ms) vs Slow (80ms) envelope follower for transient onset detection\nfastA = (absSig > fastEnv) ? 0.025 : 0.002;\nfastEnv = fastEnv + fastA * (absSig - fastEnv);\nslowEnv = slowEnv + 0.00035 * (absSig - slowEnv);\n\nthreshLin = dbtoa(thresh_db);\nholdSamps = holdoff_ms * 0.001 * samplerate;\n\nif (holdCount > 0) {\n    holdCount = holdCount - 1;\n}\n\nisOnset = (live_enable > 0.5) && (holdCount <= 0) && (fastEnv > threshLin) && (fastEnv > slowEnv * 1.65);\n\nif (isOnset) {\n    activeSlot = wrap(activeSlot + 1, 0, 4);\n    heldSlot = activeSlot;\n    heldVel = clamp(fastEnv * 2.8, 0.22, 1.0);\n    holdCount = holdSamps;\n    pulseCount = 128;\n    capturing = 1;\n    capPos = 0;\n    maxBufSamps = max(1024, dim(sc_live_0) - 2);\n    capLen = clamp(capture_ms * 0.001 * samplerate, 480, maxBufSamps);\n}\n\n// 3. Sample-accurate pre-roll copy into active frozen slot with fade-in/out window\npreSamps = clamp(preroll_ms * 0.001 * samplerate, 16, ringDim - 16);\nrIdx = wrap(wRing - preSamps, 0, ringDim);\ndelayedSig = peek(sc_ring, rIdx);\n\nif (capturing > 0.5) {\n    fadeInSamps = max(16.0, 0.003 * samplerate);\n    fadeOutSamps = max(64.0, 0.015 * samplerate);\n    wIn = clamp(capPos / fadeInSamps, 0.0, 1.0);\n    wOut = clamp((capLen - capPos) / fadeOutSamps, 0.0, 1.0);\n    winSig = delayedSig * min(wIn, wOut);\n\n    if (activeSlot < 0.5) {\n        poke(sc_live_0, winSig, capPos);\n    } else if (activeSlot < 1.5) {\n        poke(sc_live_1, winSig, capPos);\n    } else if (activeSlot < 2.5) {\n        poke(sc_live_2, winSig, capPos);\n    } else {\n        poke(sc_live_3, winSig, capPos);\n    }\n\n    capPos = capPos + 1;\n    if (capPos >= capLen) {\n        capturing = 0;\n    }\n}\n\nwRing = wrap(wRing + 1, 0, ringDim);\n\ntrigOut = 0.0;\nif (pulseCount > 0) {\n    trigOut = 1.0;\n    pulseCount = pulseCount - 1;\n}\n\nout1 = trigOut;\nout2 = heldVel;\nout3 = heldSlot;\nout4 = clamp(fastEnv * 2.0, 0.0, 1.0);\n",
+          "fontface": 0,
+          "fontname": "Monaco",
+          "fontsize": 12.0,
+          "numinlets": 1,
+          "numoutlets": 4,
+          "outlettype": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "patching_rect": [
+            20.0,
+            60.0,
+            620.0,
+            380.0
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "out_1",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            20.0,
+            465.0,
+            45.0,
+            22.0
+          ],
+          "text": "out 1"
+        }
+      },
+      {
+        "box": {
+          "id": "out_2",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            210.0,
+            465.0,
+            45.0,
+            22.0
+          ],
+          "text": "out 2"
+        }
+      },
+      {
+        "box": {
+          "id": "out_3",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            400.0,
+            465.0,
+            45.0,
+            22.0
+          ],
+          "text": "out 3"
+        }
+      },
+      {
+        "box": {
+          "id": "out_4",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            590.0,
+            465.0,
+            45.0,
+            22.0
+          ],
+          "text": "out 4"
+        }
+      }
+    ],
+    "lines": [
+      {
+        "patchline": {
+          "source": [
+            "in_1",
+            0
+          ],
+          "destination": [
+            "codebox_live",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "codebox_live",
+            0
+          ],
+          "destination": [
+            "out_1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "codebox_live",
+            1
+          ],
+          "destination": [
+            "out_2",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "codebox_live",
+            2
+          ],
+          "destination": [
+            "out_3",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "codebox_live",
+            3
+          ],
+          "destination": [
+            "out_4",
+            0
+          ]
+        }
+      }
+    ]
+  }
+}

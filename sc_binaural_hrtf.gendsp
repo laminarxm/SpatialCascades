@@ -1,0 +1,459 @@
+{
+  "patcher": {
+    "fileversion": 1,
+    "appversion": {
+      "major": 9,
+      "minor": 0,
+      "revision": 9,
+      "architecture": "x64",
+      "modernui": 1
+    },
+    "classnamespace": "dsp.gen",
+    "rect": [
+      100.0,
+      100.0,
+      740.0,
+      580.0
+    ],
+    "boxes": [
+      {
+        "box": {
+          "id": "in_1",
+          "maxclass": "newobj",
+          "numinlets": 0,
+          "numoutlets": 1,
+          "outlettype": [
+            ""
+          ],
+          "patching_rect": [
+            20.0,
+            20.0,
+            44.0,
+            22.0
+          ],
+          "text": "in 1"
+        }
+      },
+      {
+        "box": {
+          "id": "in_2",
+          "maxclass": "newobj",
+          "numinlets": 0,
+          "numoutlets": 1,
+          "outlettype": [
+            ""
+          ],
+          "patching_rect": [
+            78.0,
+            20.0,
+            44.0,
+            22.0
+          ],
+          "text": "in 2"
+        }
+      },
+      {
+        "box": {
+          "id": "in_3",
+          "maxclass": "newobj",
+          "numinlets": 0,
+          "numoutlets": 1,
+          "outlettype": [
+            ""
+          ],
+          "patching_rect": [
+            136.0,
+            20.0,
+            44.0,
+            22.0
+          ],
+          "text": "in 3"
+        }
+      },
+      {
+        "box": {
+          "id": "in_4",
+          "maxclass": "newobj",
+          "numinlets": 0,
+          "numoutlets": 1,
+          "outlettype": [
+            ""
+          ],
+          "patching_rect": [
+            194.0,
+            20.0,
+            44.0,
+            22.0
+          ],
+          "text": "in 4"
+        }
+      },
+      {
+        "box": {
+          "id": "in_5",
+          "maxclass": "newobj",
+          "numinlets": 0,
+          "numoutlets": 1,
+          "outlettype": [
+            ""
+          ],
+          "patching_rect": [
+            252.0,
+            20.0,
+            44.0,
+            22.0
+          ],
+          "text": "in 5"
+        }
+      },
+      {
+        "box": {
+          "id": "in_6",
+          "maxclass": "newobj",
+          "numinlets": 0,
+          "numoutlets": 1,
+          "outlettype": [
+            ""
+          ],
+          "patching_rect": [
+            310.0,
+            20.0,
+            44.0,
+            22.0
+          ],
+          "text": "in 6"
+        }
+      },
+      {
+        "box": {
+          "id": "in_7",
+          "maxclass": "newobj",
+          "numinlets": 0,
+          "numoutlets": 1,
+          "outlettype": [
+            ""
+          ],
+          "patching_rect": [
+            368.0,
+            20.0,
+            44.0,
+            22.0
+          ],
+          "text": "in 7"
+        }
+      },
+      {
+        "box": {
+          "id": "in_8",
+          "maxclass": "newobj",
+          "numinlets": 0,
+          "numoutlets": 1,
+          "outlettype": [
+            ""
+          ],
+          "patching_rect": [
+            426.0,
+            20.0,
+            44.0,
+            22.0
+          ],
+          "text": "in 8"
+        }
+      },
+      {
+        "box": {
+          "id": "in_9",
+          "maxclass": "newobj",
+          "numinlets": 0,
+          "numoutlets": 1,
+          "outlettype": [
+            ""
+          ],
+          "patching_rect": [
+            484.0,
+            20.0,
+            44.0,
+            22.0
+          ],
+          "text": "in 9"
+        }
+      },
+      {
+        "box": {
+          "id": "in_10",
+          "maxclass": "newobj",
+          "numinlets": 0,
+          "numoutlets": 1,
+          "outlettype": [
+            ""
+          ],
+          "patching_rect": [
+            542.0,
+            20.0,
+            44.0,
+            22.0
+          ],
+          "text": "in 10"
+        }
+      },
+      {
+        "box": {
+          "id": "in_11",
+          "maxclass": "newobj",
+          "numinlets": 0,
+          "numoutlets": 1,
+          "outlettype": [
+            ""
+          ],
+          "patching_rect": [
+            600.0,
+            20.0,
+            44.0,
+            22.0
+          ],
+          "text": "in 11"
+        }
+      },
+      {
+        "box": {
+          "id": "in_12",
+          "maxclass": "newobj",
+          "numinlets": 0,
+          "numoutlets": 1,
+          "outlettype": [
+            ""
+          ],
+          "patching_rect": [
+            658.0,
+            20.0,
+            44.0,
+            22.0
+          ],
+          "text": "in 12"
+        }
+      },
+      {
+        "box": {
+          "code": "// sc_binaural_hrtf.gendsp - Native 12-Ch Binaural HRTF Mixdown\n\nParam az0(0.655);\nParam el0(0.0);\nParam lfe0(0.0);\nParam az1(-0.655);\nParam el1(0.0);\nParam lfe1(0.0);\nParam az2(0.0);\nParam el2(0.0);\nParam lfe2(0.0);\nParam az3(-0.286);\nParam el3(0.0);\nParam lfe3(1.0);\nParam az4(1.571);\nParam el4(0.0);\nParam lfe4(0.0);\nParam az5(-1.571);\nParam el5(0.0);\nParam lfe5(0.0);\nParam az6(0.785);\nParam el6(0.68);\nParam lfe6(0.0);\nParam az7(-0.785);\nParam el7(0.68);\nParam lfe7(0.0);\nParam az8(2.356);\nParam el8(0.68);\nParam lfe8(0.0);\nParam az9(-2.356);\nParam el9(0.68);\nParam lfe9(0.0);\nParam az10(2.526);\nParam el10(0.0);\nParam lfe10(0.0);\nParam az11(-2.526);\nParam el11(0.0);\nParam lfe11(0.0);\n\nParam head_yaw(0.0, min=-180.0, max=180.0);\nParam pinna_depth(0.8, min=0.0, max=1.0);\nParam room_ext(0.14, min=0.0, max=0.45);\nParam out_gain(0.85, min=0.0, max=2.0);\n\nDelay dL0(128);\nDelay dR0(128);\nDelay dP0(64);\nHistory lpL0(0.0);\nHistory lpR0(0.0);\nHistory lpB0(0.0);\nHistory lpS0(0.0);\nDelay dL1(128);\nDelay dR1(128);\nDelay dP1(64);\nHistory lpL1(0.0);\nHistory lpR1(0.0);\nHistory lpB1(0.0);\nHistory lpS1(0.0);\nDelay dL2(128);\nDelay dR2(128);\nDelay dP2(64);\nHistory lpL2(0.0);\nHistory lpR2(0.0);\nHistory lpB2(0.0);\nHistory lpS2(0.0);\nDelay dL3(128);\nDelay dR3(128);\nDelay dP3(64);\nHistory lpL3(0.0);\nHistory lpR3(0.0);\nHistory lpB3(0.0);\nHistory lpS3(0.0);\nDelay dL4(128);\nDelay dR4(128);\nDelay dP4(64);\nHistory lpL4(0.0);\nHistory lpR4(0.0);\nHistory lpB4(0.0);\nHistory lpS4(0.0);\nDelay dL5(128);\nDelay dR5(128);\nDelay dP5(64);\nHistory lpL5(0.0);\nHistory lpR5(0.0);\nHistory lpB5(0.0);\nHistory lpS5(0.0);\nDelay dL6(128);\nDelay dR6(128);\nDelay dP6(64);\nHistory lpL6(0.0);\nHistory lpR6(0.0);\nHistory lpB6(0.0);\nHistory lpS6(0.0);\nDelay dL7(128);\nDelay dR7(128);\nDelay dP7(64);\nHistory lpL7(0.0);\nHistory lpR7(0.0);\nHistory lpB7(0.0);\nHistory lpS7(0.0);\nDelay dL8(128);\nDelay dR8(128);\nDelay dP8(64);\nHistory lpL8(0.0);\nHistory lpR8(0.0);\nHistory lpB8(0.0);\nHistory lpS8(0.0);\nDelay dL9(128);\nDelay dR9(128);\nDelay dP9(64);\nHistory lpL9(0.0);\nHistory lpR9(0.0);\nHistory lpB9(0.0);\nHistory lpS9(0.0);\nDelay dL10(128);\nDelay dR10(128);\nDelay dP10(64);\nHistory lpL10(0.0);\nHistory lpR10(0.0);\nHistory lpB10(0.0);\nHistory lpS10(0.0);\nDelay dL11(128);\nDelay dR11(128);\nDelay dP11(64);\nHistory lpL11(0.0);\nHistory lpR11(0.0);\nHistory lpB11(0.0);\nHistory lpS11(0.0);\nDelay erL(2048);\nDelay erR(2048);\nHistory erLpL(0.0);\nHistory erLpR(0.0);\n\nyawRad = head_yaw * 0.0174532925;\nsumL = 0.0;\nsumR = 0.0;\n\n// Speaker 0\nlpS0 = lpS0 + 0.04 * (in1 - lpS0);\nsub0 = lpS0 * 0.707;\na0 = az0 - yawRad;\nsA0 = sin(a0);\ncA0 = cos(a0);\ncE0 = cos(el0);\nsE0 = sin(el0);\nrA0 = clamp(-cA0, 0.0, 1.0) * pinna_depth;\nbC0 = clamp(1.0 - rA0 * 0.62, 0.28, 0.99);\nlpB0 = lpB0 + bC0 * (in1 - lpB0);\nsrc0 = mix(in1, lpB0, rA0 * 0.75);\neP0 = clamp(sE0, 0.0, 1.0);\npS0 = clamp((0.28 - eP0 * 0.14) * 0.001 * samplerate, 1.0, 60.0);\ndP0.write(src0);\npT0 = dP0.read(pS0);\nsEl0 = src0 - pT0 * (0.24 * eP0 * pinna_depth) + (src0 - lpB0) * (0.18 * eP0 * pinna_depth);\nlat0 = clamp(sA0 * cE0, -0.999, 0.999);\nalp0 = asin(abs(lat0));\nitd0 = clamp(0.0002551 * (alp0 + sin(alp0)) * samplerate, 0.0, 120.0);\ndl0 = (sA0 < 0.0) ? itd0 : 0.0;\ndr0 = (sA0 > 0.0) ? itd0 : 0.0;\ndL0.write(sEl0);\ndR0.write(sEl0);\nrwL0 = dL0.read(dl0 + 1.0);\nrwR0 = dR0.read(dr0 + 1.0);\nshL0 = clamp(-lat0, 0.0, 1.0);\nshR0 = clamp(lat0, 0.0, 1.0);\ncL0 = clamp(0.98 - shL0 * 0.74, 0.18, 0.98);\ncR0 = clamp(0.98 - shR0 * 0.74, 0.18, 0.98);\nlpL0 = lpL0 + cL0 * (rwL0 - lpL0);\nlpR0 = lpR0 + cR0 * (rwR0 - lpR0);\ngL0 = 0.72 + lat0 * 0.28;\ngR0 = 0.72 - lat0 * 0.28;\nsumL = sumL + ((lfe0 > 0.5) ? sub0 : (lpL0 * gL0));\nsumR = sumR + ((lfe0 > 0.5) ? sub0 : (lpR0 * gR0));\n\n// Speaker 1\nlpS1 = lpS1 + 0.04 * (in2 - lpS1);\nsub1 = lpS1 * 0.707;\na1 = az1 - yawRad;\nsA1 = sin(a1);\ncA1 = cos(a1);\ncE1 = cos(el1);\nsE1 = sin(el1);\nrA1 = clamp(-cA1, 0.0, 1.0) * pinna_depth;\nbC1 = clamp(1.0 - rA1 * 0.62, 0.28, 0.99);\nlpB1 = lpB1 + bC1 * (in2 - lpB1);\nsrc1 = mix(in2, lpB1, rA1 * 0.75);\neP1 = clamp(sE1, 0.0, 1.0);\npS1 = clamp((0.28 - eP1 * 0.14) * 0.001 * samplerate, 1.0, 60.0);\ndP1.write(src1);\npT1 = dP1.read(pS1);\nsEl1 = src1 - pT1 * (0.24 * eP1 * pinna_depth) + (src1 - lpB1) * (0.18 * eP1 * pinna_depth);\nlat1 = clamp(sA1 * cE1, -0.999, 0.999);\nalp1 = asin(abs(lat1));\nitd1 = clamp(0.0002551 * (alp1 + sin(alp1)) * samplerate, 0.0, 120.0);\ndl1 = (sA1 < 0.0) ? itd1 : 0.0;\ndr1 = (sA1 > 0.0) ? itd1 : 0.0;\ndL1.write(sEl1);\ndR1.write(sEl1);\nrwL1 = dL1.read(dl1 + 1.0);\nrwR1 = dR1.read(dr1 + 1.0);\nshL1 = clamp(-lat1, 0.0, 1.0);\nshR1 = clamp(lat1, 0.0, 1.0);\ncL1 = clamp(0.98 - shL1 * 0.74, 0.18, 0.98);\ncR1 = clamp(0.98 - shR1 * 0.74, 0.18, 0.98);\nlpL1 = lpL1 + cL1 * (rwL1 - lpL1);\nlpR1 = lpR1 + cR1 * (rwR1 - lpR1);\ngL1 = 0.72 + lat1 * 0.28;\ngR1 = 0.72 - lat1 * 0.28;\nsumL = sumL + ((lfe1 > 0.5) ? sub1 : (lpL1 * gL1));\nsumR = sumR + ((lfe1 > 0.5) ? sub1 : (lpR1 * gR1));\n\n// Speaker 2\nlpS2 = lpS2 + 0.04 * (in3 - lpS2);\nsub2 = lpS2 * 0.707;\na2 = az2 - yawRad;\nsA2 = sin(a2);\ncA2 = cos(a2);\ncE2 = cos(el2);\nsE2 = sin(el2);\nrA2 = clamp(-cA2, 0.0, 1.0) * pinna_depth;\nbC2 = clamp(1.0 - rA2 * 0.62, 0.28, 0.99);\nlpB2 = lpB2 + bC2 * (in3 - lpB2);\nsrc2 = mix(in3, lpB2, rA2 * 0.75);\neP2 = clamp(sE2, 0.0, 1.0);\npS2 = clamp((0.28 - eP2 * 0.14) * 0.001 * samplerate, 1.0, 60.0);\ndP2.write(src2);\npT2 = dP2.read(pS2);\nsEl2 = src2 - pT2 * (0.24 * eP2 * pinna_depth) + (src2 - lpB2) * (0.18 * eP2 * pinna_depth);\nlat2 = clamp(sA2 * cE2, -0.999, 0.999);\nalp2 = asin(abs(lat2));\nitd2 = clamp(0.0002551 * (alp2 + sin(alp2)) * samplerate, 0.0, 120.0);\ndl2 = (sA2 < 0.0) ? itd2 : 0.0;\ndr2 = (sA2 > 0.0) ? itd2 : 0.0;\ndL2.write(sEl2);\ndR2.write(sEl2);\nrwL2 = dL2.read(dl2 + 1.0);\nrwR2 = dR2.read(dr2 + 1.0);\nshL2 = clamp(-lat2, 0.0, 1.0);\nshR2 = clamp(lat2, 0.0, 1.0);\ncL2 = clamp(0.98 - shL2 * 0.74, 0.18, 0.98);\ncR2 = clamp(0.98 - shR2 * 0.74, 0.18, 0.98);\nlpL2 = lpL2 + cL2 * (rwL2 - lpL2);\nlpR2 = lpR2 + cR2 * (rwR2 - lpR2);\ngL2 = 0.72 + lat2 * 0.28;\ngR2 = 0.72 - lat2 * 0.28;\nsumL = sumL + ((lfe2 > 0.5) ? sub2 : (lpL2 * gL2));\nsumR = sumR + ((lfe2 > 0.5) ? sub2 : (lpR2 * gR2));\n\n// Speaker 3\nlpS3 = lpS3 + 0.04 * (in4 - lpS3);\nsub3 = lpS3 * 0.707;\na3 = az3 - yawRad;\nsA3 = sin(a3);\ncA3 = cos(a3);\ncE3 = cos(el3);\nsE3 = sin(el3);\nrA3 = clamp(-cA3, 0.0, 1.0) * pinna_depth;\nbC3 = clamp(1.0 - rA3 * 0.62, 0.28, 0.99);\nlpB3 = lpB3 + bC3 * (in4 - lpB3);\nsrc3 = mix(in4, lpB3, rA3 * 0.75);\neP3 = clamp(sE3, 0.0, 1.0);\npS3 = clamp((0.28 - eP3 * 0.14) * 0.001 * samplerate, 1.0, 60.0);\ndP3.write(src3);\npT3 = dP3.read(pS3);\nsEl3 = src3 - pT3 * (0.24 * eP3 * pinna_depth) + (src3 - lpB3) * (0.18 * eP3 * pinna_depth);\nlat3 = clamp(sA3 * cE3, -0.999, 0.999);\nalp3 = asin(abs(lat3));\nitd3 = clamp(0.0002551 * (alp3 + sin(alp3)) * samplerate, 0.0, 120.0);\ndl3 = (sA3 < 0.0) ? itd3 : 0.0;\ndr3 = (sA3 > 0.0) ? itd3 : 0.0;\ndL3.write(sEl3);\ndR3.write(sEl3);\nrwL3 = dL3.read(dl3 + 1.0);\nrwR3 = dR3.read(dr3 + 1.0);\nshL3 = clamp(-lat3, 0.0, 1.0);\nshR3 = clamp(lat3, 0.0, 1.0);\ncL3 = clamp(0.98 - shL3 * 0.74, 0.18, 0.98);\ncR3 = clamp(0.98 - shR3 * 0.74, 0.18, 0.98);\nlpL3 = lpL3 + cL3 * (rwL3 - lpL3);\nlpR3 = lpR3 + cR3 * (rwR3 - lpR3);\ngL3 = 0.72 + lat3 * 0.28;\ngR3 = 0.72 - lat3 * 0.28;\nsumL = sumL + ((lfe3 > 0.5) ? sub3 : (lpL3 * gL3));\nsumR = sumR + ((lfe3 > 0.5) ? sub3 : (lpR3 * gR3));\n\n// Speaker 4\nlpS4 = lpS4 + 0.04 * (in5 - lpS4);\nsub4 = lpS4 * 0.707;\na4 = az4 - yawRad;\nsA4 = sin(a4);\ncA4 = cos(a4);\ncE4 = cos(el4);\nsE4 = sin(el4);\nrA4 = clamp(-cA4, 0.0, 1.0) * pinna_depth;\nbC4 = clamp(1.0 - rA4 * 0.62, 0.28, 0.99);\nlpB4 = lpB4 + bC4 * (in5 - lpB4);\nsrc4 = mix(in5, lpB4, rA4 * 0.75);\neP4 = clamp(sE4, 0.0, 1.0);\npS4 = clamp((0.28 - eP4 * 0.14) * 0.001 * samplerate, 1.0, 60.0);\ndP4.write(src4);\npT4 = dP4.read(pS4);\nsEl4 = src4 - pT4 * (0.24 * eP4 * pinna_depth) + (src4 - lpB4) * (0.18 * eP4 * pinna_depth);\nlat4 = clamp(sA4 * cE4, -0.999, 0.999);\nalp4 = asin(abs(lat4));\nitd4 = clamp(0.0002551 * (alp4 + sin(alp4)) * samplerate, 0.0, 120.0);\ndl4 = (sA4 < 0.0) ? itd4 : 0.0;\ndr4 = (sA4 > 0.0) ? itd4 : 0.0;\ndL4.write(sEl4);\ndR4.write(sEl4);\nrwL4 = dL4.read(dl4 + 1.0);\nrwR4 = dR4.read(dr4 + 1.0);\nshL4 = clamp(-lat4, 0.0, 1.0);\nshR4 = clamp(lat4, 0.0, 1.0);\ncL4 = clamp(0.98 - shL4 * 0.74, 0.18, 0.98);\ncR4 = clamp(0.98 - shR4 * 0.74, 0.18, 0.98);\nlpL4 = lpL4 + cL4 * (rwL4 - lpL4);\nlpR4 = lpR4 + cR4 * (rwR4 - lpR4);\ngL4 = 0.72 + lat4 * 0.28;\ngR4 = 0.72 - lat4 * 0.28;\nsumL = sumL + ((lfe4 > 0.5) ? sub4 : (lpL4 * gL4));\nsumR = sumR + ((lfe4 > 0.5) ? sub4 : (lpR4 * gR4));\n\n// Speaker 5\nlpS5 = lpS5 + 0.04 * (in6 - lpS5);\nsub5 = lpS5 * 0.707;\na5 = az5 - yawRad;\nsA5 = sin(a5);\ncA5 = cos(a5);\ncE5 = cos(el5);\nsE5 = sin(el5);\nrA5 = clamp(-cA5, 0.0, 1.0) * pinna_depth;\nbC5 = clamp(1.0 - rA5 * 0.62, 0.28, 0.99);\nlpB5 = lpB5 + bC5 * (in6 - lpB5);\nsrc5 = mix(in6, lpB5, rA5 * 0.75);\neP5 = clamp(sE5, 0.0, 1.0);\npS5 = clamp((0.28 - eP5 * 0.14) * 0.001 * samplerate, 1.0, 60.0);\ndP5.write(src5);\npT5 = dP5.read(pS5);\nsEl5 = src5 - pT5 * (0.24 * eP5 * pinna_depth) + (src5 - lpB5) * (0.18 * eP5 * pinna_depth);\nlat5 = clamp(sA5 * cE5, -0.999, 0.999);\nalp5 = asin(abs(lat5));\nitd5 = clamp(0.0002551 * (alp5 + sin(alp5)) * samplerate, 0.0, 120.0);\ndl5 = (sA5 < 0.0) ? itd5 : 0.0;\ndr5 = (sA5 > 0.0) ? itd5 : 0.0;\ndL5.write(sEl5);\ndR5.write(sEl5);\nrwL5 = dL5.read(dl5 + 1.0);\nrwR5 = dR5.read(dr5 + 1.0);\nshL5 = clamp(-lat5, 0.0, 1.0);\nshR5 = clamp(lat5, 0.0, 1.0);\ncL5 = clamp(0.98 - shL5 * 0.74, 0.18, 0.98);\ncR5 = clamp(0.98 - shR5 * 0.74, 0.18, 0.98);\nlpL5 = lpL5 + cL5 * (rwL5 - lpL5);\nlpR5 = lpR5 + cR5 * (rwR5 - lpR5);\ngL5 = 0.72 + lat5 * 0.28;\ngR5 = 0.72 - lat5 * 0.28;\nsumL = sumL + ((lfe5 > 0.5) ? sub5 : (lpL5 * gL5));\nsumR = sumR + ((lfe5 > 0.5) ? sub5 : (lpR5 * gR5));\n\n// Speaker 6\nlpS6 = lpS6 + 0.04 * (in7 - lpS6);\nsub6 = lpS6 * 0.707;\na6 = az6 - yawRad;\nsA6 = sin(a6);\ncA6 = cos(a6);\ncE6 = cos(el6);\nsE6 = sin(el6);\nrA6 = clamp(-cA6, 0.0, 1.0) * pinna_depth;\nbC6 = clamp(1.0 - rA6 * 0.62, 0.28, 0.99);\nlpB6 = lpB6 + bC6 * (in7 - lpB6);\nsrc6 = mix(in7, lpB6, rA6 * 0.75);\neP6 = clamp(sE6, 0.0, 1.0);\npS6 = clamp((0.28 - eP6 * 0.14) * 0.001 * samplerate, 1.0, 60.0);\ndP6.write(src6);\npT6 = dP6.read(pS6);\nsEl6 = src6 - pT6 * (0.24 * eP6 * pinna_depth) + (src6 - lpB6) * (0.18 * eP6 * pinna_depth);\nlat6 = clamp(sA6 * cE6, -0.999, 0.999);\nalp6 = asin(abs(lat6));\nitd6 = clamp(0.0002551 * (alp6 + sin(alp6)) * samplerate, 0.0, 120.0);\ndl6 = (sA6 < 0.0) ? itd6 : 0.0;\ndr6 = (sA6 > 0.0) ? itd6 : 0.0;\ndL6.write(sEl6);\ndR6.write(sEl6);\nrwL6 = dL6.read(dl6 + 1.0);\nrwR6 = dR6.read(dr6 + 1.0);\nshL6 = clamp(-lat6, 0.0, 1.0);\nshR6 = clamp(lat6, 0.0, 1.0);\ncL6 = clamp(0.98 - shL6 * 0.74, 0.18, 0.98);\ncR6 = clamp(0.98 - shR6 * 0.74, 0.18, 0.98);\nlpL6 = lpL6 + cL6 * (rwL6 - lpL6);\nlpR6 = lpR6 + cR6 * (rwR6 - lpR6);\ngL6 = 0.72 + lat6 * 0.28;\ngR6 = 0.72 - lat6 * 0.28;\nsumL = sumL + ((lfe6 > 0.5) ? sub6 : (lpL6 * gL6));\nsumR = sumR + ((lfe6 > 0.5) ? sub6 : (lpR6 * gR6));\n\n// Speaker 7\nlpS7 = lpS7 + 0.04 * (in8 - lpS7);\nsub7 = lpS7 * 0.707;\na7 = az7 - yawRad;\nsA7 = sin(a7);\ncA7 = cos(a7);\ncE7 = cos(el7);\nsE7 = sin(el7);\nrA7 = clamp(-cA7, 0.0, 1.0) * pinna_depth;\nbC7 = clamp(1.0 - rA7 * 0.62, 0.28, 0.99);\nlpB7 = lpB7 + bC7 * (in8 - lpB7);\nsrc7 = mix(in8, lpB7, rA7 * 0.75);\neP7 = clamp(sE7, 0.0, 1.0);\npS7 = clamp((0.28 - eP7 * 0.14) * 0.001 * samplerate, 1.0, 60.0);\ndP7.write(src7);\npT7 = dP7.read(pS7);\nsEl7 = src7 - pT7 * (0.24 * eP7 * pinna_depth) + (src7 - lpB7) * (0.18 * eP7 * pinna_depth);\nlat7 = clamp(sA7 * cE7, -0.999, 0.999);\nalp7 = asin(abs(lat7));\nitd7 = clamp(0.0002551 * (alp7 + sin(alp7)) * samplerate, 0.0, 120.0);\ndl7 = (sA7 < 0.0) ? itd7 : 0.0;\ndr7 = (sA7 > 0.0) ? itd7 : 0.0;\ndL7.write(sEl7);\ndR7.write(sEl7);\nrwL7 = dL7.read(dl7 + 1.0);\nrwR7 = dR7.read(dr7 + 1.0);\nshL7 = clamp(-lat7, 0.0, 1.0);\nshR7 = clamp(lat7, 0.0, 1.0);\ncL7 = clamp(0.98 - shL7 * 0.74, 0.18, 0.98);\ncR7 = clamp(0.98 - shR7 * 0.74, 0.18, 0.98);\nlpL7 = lpL7 + cL7 * (rwL7 - lpL7);\nlpR7 = lpR7 + cR7 * (rwR7 - lpR7);\ngL7 = 0.72 + lat7 * 0.28;\ngR7 = 0.72 - lat7 * 0.28;\nsumL = sumL + ((lfe7 > 0.5) ? sub7 : (lpL7 * gL7));\nsumR = sumR + ((lfe7 > 0.5) ? sub7 : (lpR7 * gR7));\n\n// Speaker 8\nlpS8 = lpS8 + 0.04 * (in9 - lpS8);\nsub8 = lpS8 * 0.707;\na8 = az8 - yawRad;\nsA8 = sin(a8);\ncA8 = cos(a8);\ncE8 = cos(el8);\nsE8 = sin(el8);\nrA8 = clamp(-cA8, 0.0, 1.0) * pinna_depth;\nbC8 = clamp(1.0 - rA8 * 0.62, 0.28, 0.99);\nlpB8 = lpB8 + bC8 * (in9 - lpB8);\nsrc8 = mix(in9, lpB8, rA8 * 0.75);\neP8 = clamp(sE8, 0.0, 1.0);\npS8 = clamp((0.28 - eP8 * 0.14) * 0.001 * samplerate, 1.0, 60.0);\ndP8.write(src8);\npT8 = dP8.read(pS8);\nsEl8 = src8 - pT8 * (0.24 * eP8 * pinna_depth) + (src8 - lpB8) * (0.18 * eP8 * pinna_depth);\nlat8 = clamp(sA8 * cE8, -0.999, 0.999);\nalp8 = asin(abs(lat8));\nitd8 = clamp(0.0002551 * (alp8 + sin(alp8)) * samplerate, 0.0, 120.0);\ndl8 = (sA8 < 0.0) ? itd8 : 0.0;\ndr8 = (sA8 > 0.0) ? itd8 : 0.0;\ndL8.write(sEl8);\ndR8.write(sEl8);\nrwL8 = dL8.read(dl8 + 1.0);\nrwR8 = dR8.read(dr8 + 1.0);\nshL8 = clamp(-lat8, 0.0, 1.0);\nshR8 = clamp(lat8, 0.0, 1.0);\ncL8 = clamp(0.98 - shL8 * 0.74, 0.18, 0.98);\ncR8 = clamp(0.98 - shR8 * 0.74, 0.18, 0.98);\nlpL8 = lpL8 + cL8 * (rwL8 - lpL8);\nlpR8 = lpR8 + cR8 * (rwR8 - lpR8);\ngL8 = 0.72 + lat8 * 0.28;\ngR8 = 0.72 - lat8 * 0.28;\nsumL = sumL + ((lfe8 > 0.5) ? sub8 : (lpL8 * gL8));\nsumR = sumR + ((lfe8 > 0.5) ? sub8 : (lpR8 * gR8));\n\n// Speaker 9\nlpS9 = lpS9 + 0.04 * (in10 - lpS9);\nsub9 = lpS9 * 0.707;\na9 = az9 - yawRad;\nsA9 = sin(a9);\ncA9 = cos(a9);\ncE9 = cos(el9);\nsE9 = sin(el9);\nrA9 = clamp(-cA9, 0.0, 1.0) * pinna_depth;\nbC9 = clamp(1.0 - rA9 * 0.62, 0.28, 0.99);\nlpB9 = lpB9 + bC9 * (in10 - lpB9);\nsrc9 = mix(in10, lpB9, rA9 * 0.75);\neP9 = clamp(sE9, 0.0, 1.0);\npS9 = clamp((0.28 - eP9 * 0.14) * 0.001 * samplerate, 1.0, 60.0);\ndP9.write(src9);\npT9 = dP9.read(pS9);\nsEl9 = src9 - pT9 * (0.24 * eP9 * pinna_depth) + (src9 - lpB9) * (0.18 * eP9 * pinna_depth);\nlat9 = clamp(sA9 * cE9, -0.999, 0.999);\nalp9 = asin(abs(lat9));\nitd9 = clamp(0.0002551 * (alp9 + sin(alp9)) * samplerate, 0.0, 120.0);\ndl9 = (sA9 < 0.0) ? itd9 : 0.0;\ndr9 = (sA9 > 0.0) ? itd9 : 0.0;\ndL9.write(sEl9);\ndR9.write(sEl9);\nrwL9 = dL9.read(dl9 + 1.0);\nrwR9 = dR9.read(dr9 + 1.0);\nshL9 = clamp(-lat9, 0.0, 1.0);\nshR9 = clamp(lat9, 0.0, 1.0);\ncL9 = clamp(0.98 - shL9 * 0.74, 0.18, 0.98);\ncR9 = clamp(0.98 - shR9 * 0.74, 0.18, 0.98);\nlpL9 = lpL9 + cL9 * (rwL9 - lpL9);\nlpR9 = lpR9 + cR9 * (rwR9 - lpR9);\ngL9 = 0.72 + lat9 * 0.28;\ngR9 = 0.72 - lat9 * 0.28;\nsumL = sumL + ((lfe9 > 0.5) ? sub9 : (lpL9 * gL9));\nsumR = sumR + ((lfe9 > 0.5) ? sub9 : (lpR9 * gR9));\n\n// Speaker 10\nlpS10 = lpS10 + 0.04 * (in11 - lpS10);\nsub10 = lpS10 * 0.707;\na10 = az10 - yawRad;\nsA10 = sin(a10);\ncA10 = cos(a10);\ncE10 = cos(el10);\nsE10 = sin(el10);\nrA10 = clamp(-cA10, 0.0, 1.0) * pinna_depth;\nbC10 = clamp(1.0 - rA10 * 0.62, 0.28, 0.99);\nlpB10 = lpB10 + bC10 * (in11 - lpB10);\nsrc10 = mix(in11, lpB10, rA10 * 0.75);\neP10 = clamp(sE10, 0.0, 1.0);\npS10 = clamp((0.28 - eP10 * 0.14) * 0.001 * samplerate, 1.0, 60.0);\ndP10.write(src10);\npT10 = dP10.read(pS10);\nsEl10 = src10 - pT10 * (0.24 * eP10 * pinna_depth) + (src10 - lpB10) * (0.18 * eP10 * pinna_depth);\nlat10 = clamp(sA10 * cE10, -0.999, 0.999);\nalp10 = asin(abs(lat10));\nitd10 = clamp(0.0002551 * (alp10 + sin(alp10)) * samplerate, 0.0, 120.0);\ndl10 = (sA10 < 0.0) ? itd10 : 0.0;\ndr10 = (sA10 > 0.0) ? itd10 : 0.0;\ndL10.write(sEl10);\ndR10.write(sEl10);\nrwL10 = dL10.read(dl10 + 1.0);\nrwR10 = dR10.read(dr10 + 1.0);\nshL10 = clamp(-lat10, 0.0, 1.0);\nshR10 = clamp(lat10, 0.0, 1.0);\ncL10 = clamp(0.98 - shL10 * 0.74, 0.18, 0.98);\ncR10 = clamp(0.98 - shR10 * 0.74, 0.18, 0.98);\nlpL10 = lpL10 + cL10 * (rwL10 - lpL10);\nlpR10 = lpR10 + cR10 * (rwR10 - lpR10);\ngL10 = 0.72 + lat10 * 0.28;\ngR10 = 0.72 - lat10 * 0.28;\nsumL = sumL + ((lfe10 > 0.5) ? sub10 : (lpL10 * gL10));\nsumR = sumR + ((lfe10 > 0.5) ? sub10 : (lpR10 * gR10));\n\n// Speaker 11\nlpS11 = lpS11 + 0.04 * (in12 - lpS11);\nsub11 = lpS11 * 0.707;\na11 = az11 - yawRad;\nsA11 = sin(a11);\ncA11 = cos(a11);\ncE11 = cos(el11);\nsE11 = sin(el11);\nrA11 = clamp(-cA11, 0.0, 1.0) * pinna_depth;\nbC11 = clamp(1.0 - rA11 * 0.62, 0.28, 0.99);\nlpB11 = lpB11 + bC11 * (in12 - lpB11);\nsrc11 = mix(in12, lpB11, rA11 * 0.75);\neP11 = clamp(sE11, 0.0, 1.0);\npS11 = clamp((0.28 - eP11 * 0.14) * 0.001 * samplerate, 1.0, 60.0);\ndP11.write(src11);\npT11 = dP11.read(pS11);\nsEl11 = src11 - pT11 * (0.24 * eP11 * pinna_depth) + (src11 - lpB11) * (0.18 * eP11 * pinna_depth);\nlat11 = clamp(sA11 * cE11, -0.999, 0.999);\nalp11 = asin(abs(lat11));\nitd11 = clamp(0.0002551 * (alp11 + sin(alp11)) * samplerate, 0.0, 120.0);\ndl11 = (sA11 < 0.0) ? itd11 : 0.0;\ndr11 = (sA11 > 0.0) ? itd11 : 0.0;\ndL11.write(sEl11);\ndR11.write(sEl11);\nrwL11 = dL11.read(dl11 + 1.0);\nrwR11 = dR11.read(dr11 + 1.0);\nshL11 = clamp(-lat11, 0.0, 1.0);\nshR11 = clamp(lat11, 0.0, 1.0);\ncL11 = clamp(0.98 - shL11 * 0.74, 0.18, 0.98);\ncR11 = clamp(0.98 - shR11 * 0.74, 0.18, 0.98);\nlpL11 = lpL11 + cL11 * (rwL11 - lpL11);\nlpR11 = lpR11 + cR11 * (rwR11 - lpR11);\ngL11 = 0.72 + lat11 * 0.28;\ngR11 = 0.72 - lat11 * 0.28;\nsumL = sumL + ((lfe11 > 0.5) ? sub11 : (lpL11 * gL11));\nsumR = sumR + ((lfe11 > 0.5) ? sub11 : (lpR11 * gR11));\n\nsumL = sumL * 0.55;\nsumR = sumR * 0.55;\nerL.write(sumL);\nerR.write(sumR);\ntapL = erR.read(0.0053 * samplerate) * 0.65 + erL.read(0.0117 * samplerate) * 0.35;\ntapR = erL.read(0.0061 * samplerate) * 0.65 + erR.read(0.0131 * samplerate) * 0.35;\nerLpL = erLpL + 0.22 * (tapL - erLpL);\nerLpR = erLpR + 0.22 * (tapR - erLpR);\nout1 = tanh((sumL + erLpL * room_ext) * out_gain);\nout2 = tanh((sumR + erLpR * room_ext) * out_gain);",
+          "fontface": 0,
+          "fontname": "Monaco",
+          "fontsize": 12.0,
+          "id": "codebox_hrtf",
+          "maxclass": "codebox",
+          "numinlets": 12,
+          "numoutlets": 2,
+          "outlettype": [
+            "",
+            ""
+          ],
+          "patching_rect": [
+            20.0,
+            70.0,
+            680.0,
+            420.0
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "out_1",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            20.0,
+            520.0,
+            45.0,
+            22.0
+          ],
+          "text": "out 1"
+        }
+      },
+      {
+        "box": {
+          "id": "out_2",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            660.0,
+            520.0,
+            45.0,
+            22.0
+          ],
+          "text": "out 2"
+        }
+      }
+    ],
+    "lines": [
+      {
+        "patchline": {
+          "source": [
+            "in_1",
+            0
+          ],
+          "destination": [
+            "codebox_hrtf",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "in_2",
+            0
+          ],
+          "destination": [
+            "codebox_hrtf",
+            1
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "in_3",
+            0
+          ],
+          "destination": [
+            "codebox_hrtf",
+            2
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "in_4",
+            0
+          ],
+          "destination": [
+            "codebox_hrtf",
+            3
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "in_5",
+            0
+          ],
+          "destination": [
+            "codebox_hrtf",
+            4
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "in_6",
+            0
+          ],
+          "destination": [
+            "codebox_hrtf",
+            5
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "in_7",
+            0
+          ],
+          "destination": [
+            "codebox_hrtf",
+            6
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "in_8",
+            0
+          ],
+          "destination": [
+            "codebox_hrtf",
+            7
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "in_9",
+            0
+          ],
+          "destination": [
+            "codebox_hrtf",
+            8
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "in_10",
+            0
+          ],
+          "destination": [
+            "codebox_hrtf",
+            9
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "in_11",
+            0
+          ],
+          "destination": [
+            "codebox_hrtf",
+            10
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "in_12",
+            0
+          ],
+          "destination": [
+            "codebox_hrtf",
+            11
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "codebox_hrtf",
+            0
+          ],
+          "destination": [
+            "out_1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "codebox_hrtf",
+            1
+          ],
+          "destination": [
+            "out_2",
+            0
+          ]
+        }
+      }
+    ]
+  }
+}
